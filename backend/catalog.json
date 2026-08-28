@@ -1,0 +1,6 @@
+[
+  { "id": "p1", "name": "Blue Kurta", "variant": "M", "price": 1499, "stock": 8 },
+  { "id": "p2", "name": "Blue Kurta", "variant": "L", "price": 1499, "stock": 3 },
+  { "id": "p3", "name": "White Sneakers", "variant": "9", "price": 2999, "stock": 5 },
+  { "id": "p4", "name": "Black Backpack", "variant": "One Size", "price": 1999, "stock": 0 }
+]
