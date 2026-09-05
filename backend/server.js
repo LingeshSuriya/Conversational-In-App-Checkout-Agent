@@ -1,15 +1,24 @@
-const express = require("express")
-const cors = require("cors")
-const catalog = require("./catalog.json")
+const express = require("express");
+const cors = require("cors");
 const { createOrder, createPaymentLink, getPaymentLinkStatus } = require("./razorpay");
-const { runAgent } = require("./agent");
+const catalog = require("./catalog.json");
 
-const app  = express()
+const path = require("path");
+const { runAgent } = require("./agent");
 
 const sessions = {};
 
+const { readAuditLog } = require("./audit");
+
+const { cancelPaymentLink } = require("./razorpay");
+
+const app = express();
 app.use(cors());
 app.use(express.json());
+
+app.use(express.static(path.resolve(__dirname, "../frontend")));
+
+// Test route: create order + payment link manually
 app.post("/test-checkout", async (req, res) => {
   const { productId } = req.body;
   const product = catalog.find(p => p.id === productId);
@@ -29,18 +38,32 @@ app.get("/test-status/:linkId", async (req, res) => {
 
 
 app.post("/chat", async (req, res) => {
-  const { sessionId, message } = req.body;
-  if (!sessions[sessionId]) sessions[sessionId] = [];
+  try {
+    const { sessionId, message } = req.body;
+    if (!sessions[sessionId]) sessions[sessionId] = [];
 
-  sessions[sessionId].push({ role: "user", content: message });
+    sessions[sessionId].push({ role: "user", parts: [{ text: message }] });
 
-  const { reply, messages } = await runAgent(sessions[sessionId]);
-  sessions[sessionId] = messages;
+    const { reply, messages } = await runAgent(sessions[sessionId], sessionId); // <-- pass sessionId
+    sessions[sessionId] = messages;
 
-  res.json({ reply });
+    res.json({ reply });
+  } catch (error) {
+    console.error("Agent error:", error);
+    res.status(500).json({ error: error.message || "Internal server error" });
+  }
+});
+
+// New: view audit trail — this is what you show judges
+app.get("/audit/:sessionId", (req, res) => {
+  res.json(readAuditLog(req.params.sessionId));
 });
 
 
-
+// Manual trigger to simulate a payment dying, for demo purposes only
+app.post("/test-simulate-failure/:linkId", async (req, res) => {
+  const status = await cancelPaymentLink(req.params.linkId);
+  res.json({ status });
+});
 
 app.listen(process.env.PORT || 4000, () => console.log("running on 4000"));

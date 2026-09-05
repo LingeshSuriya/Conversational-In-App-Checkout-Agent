@@ -1,0 +1,11 @@
+{"timestamp":"2026-09-04T15:27:21.174Z","type":"PROPOSAL_CREATED","sessionId":"s2","proposalId":"prop_1788535641173_87urjc","productId":"p3","amount":2999}
+{"timestamp":"2026-09-04T15:28:26.605Z","type":"ORDER_CREATED","sessionId":"s2","productId":"p3","amount":2999,"orderId":"order_TY0dFOliXpkct6","linkId":"plink_TY0dFzIKjrskEA"}
+{"timestamp":"2026-09-04T15:56:46.095Z","type":"PROPOSAL_CREATED","sessionId":"s3","proposalId":"prop_1788537406095_12co2m","productId":"p3","amount":2999}
+{"timestamp":"2026-09-04T16:01:34.080Z","type":"ORDER_CREATED","sessionId":"s3","productId":"p3","amount":2999,"orderId":"order_TY1CEusaZf8I9P","linkId":"plink_TY1CFZGVrQllQm"}
+{"timestamp":"2026-09-04T16:05:08.440Z","type":"STATUS_CHECKED","sessionId":"s3","linkId":"plink_TY1CFZGVrQllQm","status":"cancelled"}
+{"timestamp":"2026-09-04T16:05:26.280Z","type":"PAYMENT_RETRIED","sessionId":"s3","originalLinkId":"plink_TY1CFZGVrQllQm","newOrderId":"order_TY1GK5OZEhmvXE","newLinkId":"plink_TY1GLTsVxOBwYB","amount":2999}
+{"timestamp":"2026-09-04T16:06:34.681Z","type":"STATUS_CHECKED","sessionId":"s3","linkId":"plink_TY1GLTsVxOBwYB","status":"cancelled"}
+{"timestamp":"2026-09-04T16:23:58.249Z","type":"PROPOSAL_CREATED","sessionId":"web_mwpe6rw3","proposalId":"prop_1788539038249_lxqy7h","productId":"p1","amount":1499}
+{"timestamp":"2026-09-04T16:24:21.118Z","type":"ORDER_CREATED","sessionId":"web_mwpe6rw3","productId":"p1","amount":1499,"orderId":"order_TY1aJfD4hsHu6C","linkId":"plink_TY1aKEhc5GQiTi"}
+{"timestamp":"2026-09-05T06:30:10.044Z","type":"PROPOSAL_CREATED","sessionId":"web_kcbdi83f","proposalId":"prop_1788589810043_0bs72w","productId":"p1","amount":1499}
+{"timestamp":"2026-09-05T06:30:46.629Z","type":"ORDER_CREATED","sessionId":"web_kcbdi83f","productId":"p1","amount":1499,"orderId":"order_TYG0Mv1HbJW5nU","linkId":"plink_TYG0NcWm1THCV6"}

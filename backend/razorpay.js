@@ -40,5 +40,11 @@ async function getPaymentLinkStatus(paymentLinkId) {
   const link = await razorpay.paymentLink.fetch(paymentLinkId);
   return link.status; // "created" | "paid" | "cancelled" | "expired"
 }
+// add to razorpay.js
 
-module.exports = {createOrder,createPaymentLink,getPaymentLinkStatus};
+async function cancelPaymentLink(paymentLinkId) {
+  const link = await razorpay.paymentLink.cancel(paymentLinkId);
+  return link.status; // "cancelled"
+}
+
+module.exports = { createOrder, createPaymentLink, getPaymentLinkStatus, cancelPaymentLink };
